@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raclette-Stütze | 3DJupp</title>
+<meta name="description" content="Gedruckte Steckstützen für ein 300 x 18 mm Brett aus dem Baumarkt.">
+<style>
+body{font:17px/1.55 system-ui,sans-serif;margin:0 auto;max-width:760px;padding:24px 16px;color:#17303a;background:#fff}
+img{max-width:100%;height:auto;border-radius:8px}
+a{color:#0a6070}
+#viewer{width:100%;height:380px;background:#eef4f5;border-radius:8px;touch-action:none}
+.dl{display:block;border:1px solid #0a6070;border-radius:8px;padding:10px 14px;margin:8px 0;text-decoration:none}
+.warn{border-left:4px solid #b4541f;background:#fbf0e8;padding:10px 14px}
+</style>
+</head>
+<body>
+<h1>Raclette-Stütze</h1>
+<p>Zwei gedruckte Stützen, ein Brett aus dem Baumarkt (300 mm breit, 18 mm stark), fertig ist das Podest. Oberkante Brett: 12 cm.</p>
+<img src="vorschau.jpg" alt="Brett mit zwei aufgesteckten Stützen">
+<h2>Stütze in 3D</h2>
+<div id="viewer" aria-label="3D-Ansicht der Stütze"></div>
+<h2>Downloads</h2>
+<a class="dl" href="Passprobe-18mm.stl" download>1. Passprobe (STL), zuerst drucken</a>
+<a class="dl" href="Raclette-Stuetze.stl" download>2. Stütze (STL), zweimal drucken</a>
+<a class="dl" href="Raclette-H2D-Paar.3mf" download>Beide Stützen als 3MF (H2D)</a>
+<a class="dl" href="Raclette-Stuetze.step" download>STEP zum Anpassen</a>
+<a class="dl" href="Raclette-Masse-und-Druck.pdf">Maße und Druckhinweise (PDF)</a>
+<h2>Maße</h2>
+<img src="querschnitt.png" alt="Querschnitt der Stütze und Brettkante mit Maßen in mm">
+<p class="warn"><strong>Hitze und Last:</strong> Nicht last- oder wärmegeprüft. Nur kalt benutzen. Nutzung auf eigene Gefahr.</p>
+<h2>Brett und Gerät</h2>
+<img src="foto-brett-mit-raclette.jpg" alt="Raclette auf einem Leimholzbrett" loading="lazy">
+<p><a href="https://github.com/3DJupp/raclette-stuetze">Repository auf GitHub</a> · CC BY-NC-SA 4.0 · 3DJupp</p>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const el=document.getElementById('viewer');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(devicePixelRatio);
+el.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,1,3000);
+camera.position.set(260,200,420);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334455,2.2));
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(1,2,3);scene.add(sun);
+const controls=new OrbitControls(camera,renderer.domElement);
+const draw=()=>renderer.render(scene,camera);
+controls.addEventListener('change',draw);
+const resize=()=>{renderer.setSize(el.clientWidth,el.clientHeight);camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();draw()};
+addEventListener('resize',resize);
+new STLLoader().load('Raclette-Stuetze.stl',g=>{g.center();g.computeVertexNormals();scene.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x0a6070,roughness:.6})));resize()});
+resize();
+</script>
+</body>
+</html>
