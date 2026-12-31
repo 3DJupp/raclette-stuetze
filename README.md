@@ -16,7 +16,7 @@ Zwei gedruckte Steckstützen und ein Brett aus dem Baumarkt ergeben ein Podest f
 | Höhe der Auflage | 102 mm |
 | Oberkante Brett | 120 mm |
 | Oberkante Halteleiste | 125 mm |
-| Nut | 18,6 mm |
+| Nut | 18,2 mm |
 | Seitliches Spiel | 1 mm je Seite |
 
 ![Querschnitt](querschnitt.png)
