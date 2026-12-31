@@ -28,6 +28,7 @@ Zwei gedruckte Steckstützen und ein Brett aus dem Baumarkt ergeben ein Podest f
 | [Passprobe-18mm.stl](Passprobe-18mm.stl) | zuerst drucken, testet die Nut |
 | [Raclette-Stuetze.stl](Raclette-Stuetze.stl) | eine Stütze, zweimal drucken |
 | [Raclette-H2D-Paar.3mf](Raclette-H2D-Paar.3mf) | beide Stützen auf einer Platte (310 × 264 mm, ohne Druckprofil) |
+| [Raclette-Stuetze-H2D-PETG.gcode.3mf](Raclette-Stuetze-H2D-PETG.gcode.3mf) | eine Stütze, fertig gesliced für den Bambu Lab H2D (PETG, linke 0,4er Düse, Textured PEI, ca. 458 g, ca. 16 h) |
 | [Raclette-Stuetze.step](Raclette-Stuetze.step) | zum Anpassen im CAD |
 | [Raclette-Masse-und-Druck.pdf](Raclette-Masse-und-Druck.pdf) | Maße und Druckhinweise |
 
