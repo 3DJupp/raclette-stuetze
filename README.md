@@ -1,55 +1,74 @@
 # Raclette-Stütze
 
-Zwei gedruckte Steckstützen und ein Brett aus dem Baumarkt ergeben ein Podest fürs Raclette. Die Stützen werden an den kurzen Seiten aufgesteckt, ohne Schrauben und ohne Kleber.
+Zwei identische Steckstützen heben die Oberkante eines 18 mm starken Bretts auf 12 cm. Schiebe je eine Stütze von der kurzen Seite auf das Brett. Die Montage kommt ohne Bohren, Schrauben und Kleber aus.
 
-![Vorschau](vorschau.jpg)
+**Die Aufnahme ist 302,5 mm breit und 18,1 mm hoch.** Die Passprobe passt auf das hier verwendete Brett mit 302 mm Breite und 18 mm Stärke. Jede Stütze ist 33 mm tief.
+
+![Podest mit zwei aufgesteckten Raclette-Stützen](vorschau.jpg)
 
 **[Projektseite mit 3D-Ansicht und Downloads](https://3djupp.github.io/raclette-stuetze/)**
 
-## Du brauchst
+## Maße
 
-* ein Brett, 300 mm breit und 18 mm stark (Länge passend zum Gerät, z. B. Leimholz)
-* zwei gedruckte Stützen (310 × 125 × 66 mm je Stück)
+Das abgebildete Brett ist ca. 765 mm lang. Wähle die Länge so, dass alle Gerätefüße auf dem Holz stehen und die Halteleisten frei bleiben.
 
-| Maß | |
+| Maß | Wert |
 |---|---|
-| Höhe der Auflage | 102 mm |
-| Oberkante Brett | 120 mm |
-| Oberkante Halteleiste | 125 mm |
-| Nut | 18,2 mm |
-| Seitliches Spiel | 1 mm je Seite |
+| Brettbreite × Brettstärke | 302 × 18 mm |
+| Innenbreite zwischen den Führungen | 302,5 mm |
+| Nuthöhe | 18,1 mm |
+| Rechnerisches Spiel bei mittigem Brett | 0,25 mm je Seite und 0,1 mm in der Höhe |
+| Außenmaß je Stütze in Drucklage | 310,5 × 125 × 33 mm |
+| Auflage über dem Tisch | 102 mm |
+| Oberkante des Bretts | 120 mm |
+| Oberkante der Halteleiste | 125 mm |
+| Auflage unter dem Brett / Übergriff oben | 25 mm / 20 mm |
 
-![Querschnitt](querschnitt.png)
+![Querschnitt mit 302,5 mm Innenbreite und Längsschnitt mit 18,1 mm Nuthöhe](querschnitt.png)
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| [Passprobe-18mm.stl](Passprobe-18mm.stl) | zuerst drucken, testet die Nut |
-| [Raclette-Stuetze.stl](Raclette-Stuetze.stl) | eine Stütze, zweimal drucken |
-| [Raclette-H2D-Paar.3mf](Raclette-H2D-Paar.3mf) | beide Stützen auf einer Platte (310 × 264 mm, ohne Druckprofil) |
-| [Raclette-Stuetze-H2D-PETG.gcode.3mf](Raclette-Stuetze-H2D-PETG.gcode.3mf) | eine Stütze, fertig gesliced für den Bambu Lab H2D (PETG, linke 0,4er Düse, Textured PEI, ca. 458 g, ca. 16 h) |
-| [Raclette-Stuetze.step](Raclette-Stuetze.step) | zum Anpassen im CAD |
-| [Raclette-Masse-und-Druck.pdf](Raclette-Masse-und-Druck.pdf) | Maße und Druckhinweise |
+| [Passprobe-18mm.stl](Passprobe-18mm.stl) | Kurzer Ausschnitt mit 18,1 mm hoher Nut für die Brettstärke |
+| [Breitenprobe-302-5.stl](Breitenprobe-302-5.stl) | Schiene mit 302,5 mm Innenbreite und 18,1 mm Nuthöhe für beide Brettenden |
+| [Raclette-Stuetze.stl](Raclette-Stuetze.stl) | Eine Stütze, zweimal drucken |
+| [Raclette-H2D-Paar-302-5.3mf](Raclette-H2D-Paar-302-5.3mf) | Zwei Stützen auf 310,5 × 264 mm für den H2D, ohne Druckprofil und G-Code |
+| [Raclette-Leicht-H2D.json](Raclette-Leicht-H2D.json) | Optionale Prozesseinstellungen für Bambu Studio als Ausgangspunkt |
+| [Raclette-Stuetze.step](Raclette-Stuetze.step) | Volumenkörper für die Bearbeitung im CAD |
+| [Raclette-Masse-und-Druck.pdf](Raclette-Masse-und-Druck.pdf) | Maßzeichnung, Druck und Montage |
 
-## Druckeinstellungen
+**Ältere Bambu-Dateien**
 
-Startwerte für den Probedruck: 0,4er Düse, 0,20 mm Schichthöhe, 5 Wände, 6 Boden- und Deckschichten, 30 % Gyroid, ohne Stützmaterial, 100 % Skalierung. Die große flache Außenseite liegt auf dem Druckbett, die Nut zeigt nach oben. Auf Randbreite und Spüllinie im Slicer achten.
+`Raclette-H2D-Paar.3mf` und `Raclette-Stuetze-H2D-PETG.gcode.3mf` bleiben im ursprünglichen Stand erhalten. Sie enthalten die frühere Geometrie. Verwende für die aktuelle Passung die Dateien aus der Tabelle und slice sie neu.
 
-## Aufbau
+## Druck und Montage
 
-1. Passprobe drucken und an beiden Brettenden an mehreren Stellen aufschieben. Sie muss ohne Kraft bis zum Anschlag gehen.
-2. Brettbreite an beiden Enden nachmessen.
-3. Von jeder Seite eine Stütze bis zum Anschlag aufschieben, die offene Nut zeigt zur Brettmitte.
-4. Mit dem kalten, voll bestückten Gerät prüfen, ob alle Füße auf dem Holz stehen und nichts wackelt.
+1. Miss Breite und Stärke an beiden Brettenden. Prüfe die kurze Passprobe an mehreren Stellen, danach die Breitenprobe an beiden Enden. Beide sollen sich ohne Kraft bis zum Anschlag aufschieben lassen. Miss die Öffnung hinter der Einführschräge.
+2. Drucke zuerst eine Stütze. Die große flache Außenseite liegt auf dem Druckbett und die Nut zeigt nach oben. Prüfe vor dem Slicen den Platz für Rand und Spüllinie.
+3. Prüfe den Sitz am Brett und drucke dann die zweite Stütze. Schiebe beide bis zum Anschlag auf, mit den offenen Nuten zur Brettmitte. Die Stützen sind nicht verriegelt.
+4. Prüfe mit dem kalten, voll bestückten Gerät, ob alle Füße auf dem Holz stehen und nichts rutscht, kippt oder sich durchbiegt.
 
-## Wichtig: Hitze und Last
+**Startwerte für PETG auf dem Bambu Lab H2D**
 
-Der Entwurf ist **nicht last- oder wärmegeprüft**. Nur kalt benutzen, bis belegt ist, dass Brett und Druckteile das unter Dauerlast und Wärme aushalten. Das gilt auch für temperaturfeste Filamente. Die Aufstellvorgaben des Raclette-Herstellers beachten und das Kabel zugfrei und weg von heißen Teilen führen. Nutzung auf eigene Gefahr.
+0,4-mm-Einzeldüse, 0,20 mm Schichthöhe, 3 Wände, je 4 Boden- und Deckschichten, 15 % Gyroid, kein Stützmaterial, 100 % Skalierung. Prüfe die Werte in Bambu Studio vor dem Druck.
+
+## Hitze und Last
+
+Die Passprobe bestätigt nur die Passung. **Die Stützen sind nicht last- oder wärmegeprüft.** Verwende das Podest nur zur Kaltprobe, bis die Tragfähigkeit und Wärmebeständigkeit unter Dauerlast belegt sind und die Geräteanleitung diesen Aufbau zulässt. Führe das Kabel zugfrei und fern von heißen Teilen. Nutzung auf eigene Gefahr.
+
+## Maße im CAD anpassen
+
+Das [CadQuery-Modell](cad/modell.py) erzeugt Stütze und beide Proben als STL und STEP im Ordner `build/`. Installiere die [Abhängigkeiten](cad/requirements.txt) in einer virtuellen Python-Umgebung. Für die Gravur der Breitenprobe wird die Schrift DejaVu Sans benötigt.
+
+```sh
+python -m pip install -r cad/requirements.txt
+python cad/modell.py --brett 302 --innen 302.5 --nut 18.1
+```
+
+`--brett` gibt die gemessene Holzbreite an, `--innen` den Abstand der Seitenführungen und `--nut` die Nuthöhe. Alle Werte sind in Millimetern angegeben.
 
 ## Fotos
-
-Brett und Gerät, für die das Ganze gedacht ist:
 
 ![Raclette auf dem Brett](foto-brett-mit-raclette.jpg)
 
