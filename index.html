@@ -4,64 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raclette-Stütze | 3DJupp</title>
-<meta name="description" content="Steckstützen mit 302,5 mm Innenbreite und 18,1 mm Nuthöhe für ein Brett mit 302 × 18 mm. STL, STEP, H2D-Paar, Passproben und Maßzeichnung.">
+<meta name="description" content="Steckstützen mit 302,5 mm Innenbreite und 18,1 mm Nuthöhe für ein Brett mit 302 × 18 mm. Bambu-Studio-Projekt für den H2D, STL, STEP und Maßzeichnung.">
 <style>
 *{box-sizing:border-box}
-body{font:17px/1.55 system-ui,sans-serif;margin:0 auto;max-width:820px;padding:24px 20px;color:#17303a;background:#fff}
+body{font:17px/1.55 system-ui,sans-serif;margin:0 auto;max-width:820px;padding:24px 20px;color:#172e28;background:#fff}
 img{display:block;width:100%;height:auto;border-radius:8px}
-a{color:#076270;text-underline-offset:.18em}
+a{color:#076540;text-underline-offset:.18em}
 a:focus-visible{outline:3px solid #bd4d14;outline-offset:3px}
 nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 0;font-size:.92rem}
-nav{border-bottom:1px solid #b5d3d5}
-nav b{color:#08626c;margin-right:auto}
+nav{border-bottom:1px solid #b2d0c0}
+nav b{color:#076540;margin-right:auto}
 h1,h2{letter-spacing:-.03em;line-height:1.13}
 h1{font-size:clamp(2rem,7vw,3rem);margin:32px 0 12px}
 h2{font-size:1.6rem;margin:36px 0 14px}
 p{margin:0 0 14px}
-.measures{display:flex;justify-content:space-around;gap:8px;background:#e6f3f3;text-align:center;padding:15px 4px;margin:6px 0 22px;font-size:clamp(.76rem,2.4vw,.94rem)}
-.measures strong{display:block;color:#076270;font-size:clamp(1.05rem,3.8vw,1.42rem)}
-#viewer{width:100%;height:clamp(240px,45vw,380px);background:#eef4f5;border-radius:8px;touch-action:none;display:grid;place-items:center;overflow:hidden}
+.measures{display:flex;justify-content:space-around;gap:8px;background:#e6f3eb;text-align:center;padding:15px 4px;margin:6px 0 22px;font-size:clamp(.76rem,2.4vw,.94rem)}
+.measures strong{display:block;color:#076540;font-size:clamp(1.05rem,3.8vw,1.42rem)}
+#viewer{width:100%;height:clamp(240px,45vw,380px);background:#f1f7f3;border-radius:8px;touch-action:none;display:grid;place-items:center;overflow:hidden}
 #viewer canvas{display:block}
 #viewer p{padding:10px;text-align:center;margin:0}
-.dl{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #a2c6c8;border-radius:8px;padding:10px 14px;margin:8px 0;text-decoration:none}
-.dl:hover{background:#e6f3f3;border-color:#076270}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #a2c3ad;border-radius:8px;padding:10px 14px;margin:8px 0;text-decoration:none}
+.dl:hover{background:#e6f3eb;border-color:#076540}
 .dl small{flex-shrink:0;font-weight:650;font-size:.78rem}
 .hint,footer{color:#43616b;font-size:.94rem;margin-top:12px}
 .warn{border-left:4px solid #b4541f;background:#fbf0e8;padding:12px 16px;margin:20px 0}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#c4dbcf;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.views figure{margin:0;padding:4px 8px 14px;text-align:center;background:#f1f7f3}
+.views a{display:block}
+.views img{object-fit:contain;max-height:300px}
+.views figcaption{font-size:.9rem;font-weight:600;color:#164b38}
+.project{background:#086942;border-color:#086942;color:white}
+.project:hover{background:#044b32;color:white}
+.profile{display:grid;grid-template-columns:auto 1fr;margin:18px 0}
+.profile dt,.profile dd{margin:0;padding:8px 0;border-bottom:1px solid #d5e5dd}
+.profile dt{padding-right:20px}
+.profile dd{font-weight:600;text-align:right}
+@media(max-width:500px){
+  nav{font-size:.84rem;gap:8px}
+  nav b{width:100%}
+  nav a{margin-right:auto}
+  .views figure{padding:0 4px 10px}
+  .views figcaption{font-size:.8rem}
+  .profile{font-size:.94rem}
+  .profile dt{padding-right:8px}
+}
 </style>
 </head>
 <body>
-<nav aria-label="Projekt"><b>3DJupp</b><a href="#downloads">Downloads</a><a href="#masse">Maße</a><a href="https://github.com/3DJupp/raclette-stuetze">GitHub</a></nav>
+<nav aria-label="Projekt"><b>3DJupp</b><a href="#downloads">Downloads</a><a href="#druckplatte">Druckplatte</a><a href="#masse">Maße</a><a href="https://github.com/3DJupp/raclette-stuetze">GitHub</a></nav>
 <main>
 <h1>Raclette-Stütze</h1>
 <p>Schiebe zwei identische Stützen auf die kurzen Seiten eines 302 mm breiten und 18 mm starken Bretts. So liegt die Brettoberkante 12 cm über dem Tisch, ganz ohne Bohren.</p>
-<img src="vorschau.jpg?v=302-5" width="1635" height="858" alt="Brett mit zwei aufgesteckten Raclette-Stützen">
+<img src="vorschau.jpg?v=h2d-petg" width="1635" height="858" alt="Brett mit zwei grünen, aufgesteckten Raclette-Stützen">
 <div class="measures">
   <span><strong>302,5 mm</strong>Innenbreite</span>
   <span><strong>18,1 mm</strong>Nuthöhe</span>
   <span><strong>33 mm</strong>Tiefe</span>
 </div>
 <h2 id="downloads">Downloads</h2>
-<p>Teste zuerst die Brettstärke und die Breite an beiden Enden. Die Proben sollten sich ohne Kraft bis zum Anschlag aufschieben lassen.</p>
-<a class="dl" href="Passprobe-18mm.stl?v=302-5" download><span>Passprobe für die 18,1 mm hohe Nut</span><small>STL</small></a>
-<a class="dl" href="Breitenprobe-302-5.stl" download><span>Breitenprobe für 302,5 mm Innenbreite</span><small>STL</small></a>
+<a class="dl project" href="Raclette-H2D-Paar-302-5-Bambu.3mf" download><span>Bambu-Studio-Projekt · zwei Stützen für den H2D</span><small>3MF</small></a>
 <a class="dl" id="modell" href="Raclette-Stuetze.stl?v=302-5" download><span>Einzelne Stütze · zweimal drucken</span><small>STL</small></a>
-<a class="dl" href="Raclette-H2D-Paar-302-5.3mf" download><span>H2D-Paar · zwei Stützen zum Slicen</span><small>3MF</small></a>
-<a class="dl" href="Raclette-Leicht-H2D.json" download><span>Optionale Prozesseinstellungen für den H2D</span><small>JSON</small></a>
 <a class="dl" href="Raclette-Stuetze.step?v=302-5" download><span>Stütze zum Anpassen im CAD</span><small>STEP</small></a>
-<a class="dl" href="Raclette-Masse-und-Druck.pdf?v=302-5"><span>Maßzeichnung, Druck und Montage</span><small>PDF</small></a>
-<p class="hint">Das aktuelle H2D-Paar belegt 310,5 × 264 mm und enthält weder Druckprofil noch G-Code. Die älteren Bambu-Dateien im Repository haben andere Maße.</p>
+<a class="dl" href="Raclette-Masse-und-Druck.pdf?v=h2d-petg"><span>Maßzeichnung, Druck und Montage</span><small>PDF</small></a>
+<h2 id="druckplatte">Druckplatte in Bambu Studio</h2>
+<div class="views">
+  <figure>
+    <a href="bilder/bambu-perspektive.png"><img src="bilder/bambu-perspektive.png" width="512" height="512" alt="Zwei grüne Stützen mit den Nuten nach oben"></a>
+    <figcaption>Perspektive</figcaption>
+  </figure>
+  <figure>
+    <a href="bilder/bambu-draufsicht.png"><img src="bilder/bambu-draufsicht.png" width="512" height="512" alt="Beide Stützen parallel auf einer Platte, von oben gesehen"></a>
+    <figcaption>Draufsicht</figcaption>
+  </figure>
+</div>
+<p>Öffne die 3MF <strong>als Projekt</strong>, damit die Einstellungen erhalten bleiben. Die Stützen belegen zusammen 310,5 × 264 mm. Die flachen Außenseiten liegen auf der Platte, die Nuten zeigen nach oben.</p>
+<dl class="profile">
+  <dt>Drucker und Düse</dt><dd>Bambu Lab H2D · 0,4 mm</dd>
+  <dt>Filament und Platte</dt><dd>Generic PETG · Textured PEI</dd>
+  <dt>Schichthöhe</dt><dd>0,20 mm</dd>
+  <dt>Wände</dt><dd>3 je Objekt</dd>
+  <dt>Schichten</dt><dd>3 unten · 5 oben</dd>
+  <dt>Füllung</dt><dd>15 % Gitter</dd>
+  <dt>Stützmaterial</dt><dd>Aus</dd>
+</dl>
+<p>Die drei Wände sind an jedem Objekt eingestellt. Das globale Profil zeigt zwei Wände. Prüfe bei 100 % Skalierung den Platz für Rand und Spüllinie. <strong>Slice die Platte vor dem Druck neu.</strong> Das Projekt enthält keinen G-Code.</p>
 <h2 id="masse">Maße und Passung</h2>
-<a href="querschnitt.png?v=302-5"><img src="querschnitt.png?v=302-5" width="1620" height="615" alt="302,5 mm zwischen den Führungen, 18,1 mm hohe Nut, 33 mm Tiefe und 102 mm Auflagehöhe"></a>
+<a href="querschnitt.png?v=h2d-petg"><img src="querschnitt.png?v=h2d-petg" width="1620" height="615" alt="302,5 mm zwischen den Führungen, 18,1 mm hohe Nut, 33 mm Tiefe und 102 mm Auflagehöhe"></a>
 <p>Miss die Aufnahme hinter der Einführschräge. Bei einem mittig eingesetzten Brett mit 302 × 18 mm bleiben rechnerisch 0,25 mm je Seite und 0,1 mm in der Höhe. Die Auflage reicht 25 mm unter das Holz, die obere Leiste greift 20 mm über den Rand.</p>
 <h2>Stütze in 3D</h2>
 <div id="viewer" aria-label="Drehbare 3D-Ansicht der Stütze"><p>Die Maßzeichnung und die STL-Datei stehen auch ohne 3D-Ansicht zur Verfügung.</p></div>
 <p class="hint">Zum Drehen ziehen, zum Zoomen scrollen oder zwei Finger verwenden. Eine Stütze misst in Drucklage 310,5 × 125 × 33 mm.</p>
-<h2>Druck und Montage</h2>
-<p>Lege die große flache Außenseite auf das Druckbett, die Nut zeigt nach oben. Drucke zuerst eine Stütze zur Probe. Prüfe vor dem Slicen den Platz für Rand und Spüllinie.</p>
-<p><strong>Startwerte für PETG am H2D</strong><br>0,4-mm-Einzeldüse, 0,20 mm Schichthöhe, 3 Wände, je 4 Boden- und Deckschichten, 15 % Gyroid, kein Stützmaterial und 100 % Skalierung.</p>
-<p>Schiebe beide Stützen bis zum Anschlag auf. Die Nuten zeigen zur Brettmitte. Die Stützen sind nicht verriegelt. Prüfe am kalten, voll bestückten Gerät, ob alle Füße auf dem Holz stehen und nichts rutscht, kippt oder sich durchbiegt.</p>
-<p class="warn"><strong>Nur zur Kaltprobe.</strong> Die Passprobe bestätigt nur die Maße. Tragfähigkeit und Wärmebeständigkeit unter Dauerlast sind ungeprüft. Beachte die Aufstellvorgaben des Geräteherstellers. Nutzung auf eigene Gefahr.</p>
+<h2>Montage</h2>
+<p>Miss Breite und Stärke an beiden Brettenden. Schiebe die Stützen ohne Kraft bis zum Anschlag auf die kurzen Seiten. Die Nuten öffnen sich zur Brettmitte. Die Stützen sind nicht verriegelt.</p>
+<p>Prüfe mit dem kalten, voll bestückten Gerät, ob alle Füße auf dem Holz stehen und nichts rutscht, kippt oder sich durchbiegt.</p>
+<p class="warn"><strong>Nur zur Kaltprobe.</strong> Tragfähigkeit und Wärmebeständigkeit unter Dauerlast sind ungeprüft. Beachte die Aufstellvorgaben des Geräteherstellers. Nutzung auf eigene Gefahr.</p>
 <h2>Brett und Gerät</h2>
 <img src="foto-brett-mit-raclette.jpg" width="1600" height="685" alt="Raclette auf einem Leimholzbrett" loading="lazy">
 </main>
@@ -99,7 +135,7 @@ const resize=()=>{
 new STLLoader().load(document.getElementById('modell').href,g=>{
   g.center();
   g.computeVertexNormals();
-  scene.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x0a6070,roughness:.6})));
+  scene.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x057748,roughness:.6})));
   el.replaceChildren(renderer.domElement);
   addEventListener('resize',resize);
   resize();

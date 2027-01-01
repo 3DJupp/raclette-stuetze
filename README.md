@@ -1,12 +1,39 @@
 # Raclette-Stütze
 
-Zwei identische Steckstützen heben die Oberkante eines 18 mm starken Bretts auf 12 cm. Schiebe je eine Stütze von der kurzen Seite auf das Brett. Die Montage kommt ohne Bohren, Schrauben und Kleber aus.
+Zwei identische Steckstützen halten ein 302 mm breites und 18 mm starkes Brett mit der Oberkante 12 cm über dem Tisch. Schiebe sie von den beiden kurzen Seiten auf das Holz. Die Montage kommt ohne Bohren, Schrauben und Kleber aus.
 
-**Die Aufnahme ist 302,5 mm breit und 18,1 mm hoch.** Die Passprobe passt auf das hier verwendete Brett mit 302 mm Breite und 18 mm Stärke. Jede Stütze ist 33 mm tief.
-
-![Podest mit zwei aufgesteckten Raclette-Stützen](vorschau.jpg)
+![Raclette-Podest mit zwei grünen Steckstützen am Holzbrett](vorschau.jpg)
 
 **[Projektseite mit 3D-Ansicht und Downloads](https://3djupp.github.io/raclette-stuetze/)**
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| [Raclette-H2D-Paar-302-5-Bambu.3mf](Raclette-H2D-Paar-302-5-Bambu.3mf) | Bambu-Studio-Projekt für den H2D mit zwei Stützen und PETG-Einstellungen |
+| [Raclette-Stuetze.stl](Raclette-Stuetze.stl) | Einzelne Stütze für den Slicer, zweimal drucken |
+| [Raclette-Stuetze.step](Raclette-Stuetze.step) | Volumenkörper für die Bearbeitung im CAD |
+| [Raclette-Masse-und-Druck.pdf](Raclette-Masse-und-Druck.pdf) | Maßzeichnung, Druck und Montage |
+
+## Druckplatte in Bambu Studio
+
+| Perspektive | Draufsicht |
+|:---:|:---:|
+| ![Beide grünen Stützen mit den Nuten nach oben](bilder/bambu-perspektive.png) | ![Zwei parallel platzierte Stützen auf einer Druckplatte](bilder/bambu-draufsicht.png) |
+
+Öffne die 3MF in Bambu Studio **als Projekt**, damit die Druckeinstellungen erhalten bleiben. Die beiden Stützen belegen zusammen 310,5 × 264 mm und sind in Drucklage 33 mm hoch. Die große flache Außenseite liegt auf der Platte, die Nuten zeigen nach oben.
+
+| Einstellung im Projekt | Wert |
+|---|---|
+| Drucker und Düse | Bambu Lab H2D, 0,4 mm |
+| Filament und Platte | Generic PETG, Textured PEI |
+| Schichthöhe | 0,20 mm |
+| Wände | 3 je Objekt |
+| Boden- und Deckschichten | 3 unten, 5 oben |
+| Füllung | 15 % Gitter |
+| Stützmaterial | Aus |
+
+Die drei Wände sind für jede Stütze einzeln hinterlegt. Im globalen Profil stehen zwei Wände. Prüfe bei 100 % Skalierung den Platz für Rand und Spüllinie. **Slice die Platte vor dem Druck neu.** Die Projektdatei enthält keinen G-Code.
 
 ## Maße
 
@@ -26,40 +53,19 @@ Das abgebildete Brett ist ca. 765 mm lang. Wähle die Länge so, dass alle Gerä
 
 ![Querschnitt mit 302,5 mm Innenbreite und Längsschnitt mit 18,1 mm Nuthöhe](querschnitt.png)
 
-## Dateien
+## Montage
 
-| Datei | Inhalt |
-|---|---|
-| [Passprobe-18mm.stl](Passprobe-18mm.stl) | Kurzer Ausschnitt mit 18,1 mm hoher Nut für die Brettstärke |
-| [Breitenprobe-302-5.stl](Breitenprobe-302-5.stl) | Schiene mit 302,5 mm Innenbreite und 18,1 mm Nuthöhe für beide Brettenden |
-| [Raclette-Stuetze.stl](Raclette-Stuetze.stl) | Eine Stütze, zweimal drucken |
-| [Raclette-H2D-Paar-302-5.3mf](Raclette-H2D-Paar-302-5.3mf) | Zwei Stützen auf 310,5 × 264 mm für den H2D, ohne Druckprofil und G-Code |
-| [Raclette-Leicht-H2D.json](Raclette-Leicht-H2D.json) | Optionale Prozesseinstellungen für Bambu Studio als Ausgangspunkt |
-| [Raclette-Stuetze.step](Raclette-Stuetze.step) | Volumenkörper für die Bearbeitung im CAD |
-| [Raclette-Masse-und-Druck.pdf](Raclette-Masse-und-Druck.pdf) | Maßzeichnung, Druck und Montage |
-
-**Ältere Bambu-Dateien**
-
-`Raclette-H2D-Paar.3mf` und `Raclette-Stuetze-H2D-PETG.gcode.3mf` bleiben im ursprünglichen Stand erhalten. Sie enthalten die frühere Geometrie. Verwende für die aktuelle Passung die Dateien aus der Tabelle und slice sie neu.
-
-## Druck und Montage
-
-1. Miss Breite und Stärke an beiden Brettenden. Prüfe die kurze Passprobe an mehreren Stellen, danach die Breitenprobe an beiden Enden. Beide sollen sich ohne Kraft bis zum Anschlag aufschieben lassen. Miss die Öffnung hinter der Einführschräge.
-2. Drucke zuerst eine Stütze. Die große flache Außenseite liegt auf dem Druckbett und die Nut zeigt nach oben. Prüfe vor dem Slicen den Platz für Rand und Spüllinie.
-3. Prüfe den Sitz am Brett und drucke dann die zweite Stütze. Schiebe beide bis zum Anschlag auf, mit den offenen Nuten zur Brettmitte. Die Stützen sind nicht verriegelt.
-4. Prüfe mit dem kalten, voll bestückten Gerät, ob alle Füße auf dem Holz stehen und nichts rutscht, kippt oder sich durchbiegt.
-
-**Startwerte für PETG auf dem Bambu Lab H2D**
-
-0,4-mm-Einzeldüse, 0,20 mm Schichthöhe, 3 Wände, je 4 Boden- und Deckschichten, 15 % Gyroid, kein Stützmaterial, 100 % Skalierung. Prüfe die Werte in Bambu Studio vor dem Druck.
+1. Miss Breite und Stärke an beiden Brettenden. Prüfe die Innenmaße der gedruckten Stützen hinter der Einführschräge.
+2. Schiebe beide Stützen ohne Kraft bis zum Anschlag auf die kurzen Brettseiten. Die Nuten öffnen sich zur Brettmitte. Die Stützen sind nicht verriegelt.
+3. Prüfe mit dem kalten, voll bestückten Gerät, ob alle Füße auf dem Holz stehen und nichts rutscht, kippt oder sich durchbiegt.
 
 ## Hitze und Last
 
-Die Passprobe bestätigt nur die Passung. **Die Stützen sind nicht last- oder wärmegeprüft.** Verwende das Podest nur zur Kaltprobe, bis die Tragfähigkeit und Wärmebeständigkeit unter Dauerlast belegt sind und die Geräteanleitung diesen Aufbau zulässt. Führe das Kabel zugfrei und fern von heißen Teilen. Nutzung auf eigene Gefahr.
+**Die Stützen sind nicht last- oder wärmegeprüft.** Verwende das Podest nur zur Kaltprobe, bis die Tragfähigkeit und Wärmebeständigkeit unter Dauerlast belegt sind und die Geräteanleitung diesen Aufbau zulässt. Führe das Kabel zugfrei und fern von heißen Teilen. Nutzung auf eigene Gefahr.
 
 ## Maße im CAD anpassen
 
-Das [CadQuery-Modell](cad/modell.py) erzeugt Stütze und beide Proben als STL und STEP im Ordner `build/`. Installiere die [Abhängigkeiten](cad/requirements.txt) in einer virtuellen Python-Umgebung. Für die Gravur der Breitenprobe wird die Schrift DejaVu Sans benötigt.
+Das [CadQuery-Modell](cad/modell.py) exportiert die Stütze als STL und STEP im Ordner `build/`. Installiere die [Abhängigkeiten](cad/requirements.txt) in einer virtuellen Python-Umgebung.
 
 ```sh
 python -m pip install -r cad/requirements.txt

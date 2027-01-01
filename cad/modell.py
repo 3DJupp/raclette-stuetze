@@ -1,4 +1,4 @@
-"""Steckstütze und Passprobe in Drucklage, alle Maße in Millimetern.
+"""Steckstütze in Drucklage, alle Maße in Millimetern.
 
 X verläuft quer zum Brett, Y ist die Höhe im montierten Zustand und
 Z die Einschubrichtung. Die flache Außenseite liegt auf dem Druckbett.
@@ -112,39 +112,9 @@ def stuetze(spiel):
                   and nahe(m.y, AUFLAGE) and b.xlen > 200, 1.2, fase=True)
 
 
-def passprobe(teil):
-    """30 mm breiter Ausschnitt aus der Mitte der fertigen Aufnahme."""
-    unten = AUFLAGE - 6
-    ausschnitt = block(-15, unten, -1, 15, 126, TIEFE + 1)
-    probe = koerper(teil.intersect(ausschnitt).clean())
-    return probe.translate((0, -unten, 0))
-
-
-def breitenprobe(spiel):
-    """Leichte U-Schiene mit gleichem lichten Maß in X und Y wie die Aufnahme."""
-    x = INNEN / 2
-    y = STAERKE + spiel
-    h = y + 5.2
-    z = 12.0
-    korpus = block(-HALB, 0, 0, HALB, h, z)
-    innen = block(-x, 2.6, 2.6, x, h-2.6, z+1)
-    probe = koerper(korpus.cut(innen))
-    probe = kanten(probe, lambda e, m, b: nahe(m.z, z) and
-                   (nahe(abs(m.x), x) or nahe(m.y, 2.6) or nahe(m.y, h-2.6)),
-                   0.85, fase=True)
-    # Das Maß steht vertieft im Nutgrund, außerhalb des Holzes.
-    schrift = (cq.Workplane("XY", origin=(0, h/2, 2.0))
-               .text(f"{INNEN:g}", 12.0, 1.0, font="DejaVu Sans", kind="bold",
-                     combine=False, halign="center", valign="center"))
-    for buchstabe in schrift.solids().vals():
-        probe = koerper(probe.cut(buchstabe))
-    return probe
-
-
-def pruefen(teil, spiel, probe=False):
+def pruefen(teil, spiel):
     """Kontrolle der Einschubrichtung und der Anschläge im CAD."""
-    b = 2.6 if probe else ANSCHLAG
-    y = 2.6 if probe else AUFLAGE
+    b, y = ANSCHLAG, AUFLAGE
     brett = block(-BREITE/2, y, b, BREITE/2, y + STAERKE, TIEFE + 100)
     seite = (INNEN - BREITE) / 2
     for x in (-seite, 0, seite):
@@ -158,8 +128,8 @@ def pruefen(teil, spiel, probe=False):
 
 def export(form, ziel):
     b = form.BoundingBox()
-    form.exportStl(str(ziel.with_suffix(".stl")), tolerance=0.022 if ziel.name == "Breitenprobe" else 0.040,
-                   angularTolerance=0.15 if ziel.name == "Breitenprobe" else 0.18, relative=False)
+    form.exportStl(str(ziel.with_suffix(".stl")), tolerance=0.040,
+                   angularTolerance=0.18, relative=False)
     datei = str(ziel.with_suffix(".step"))
     cq.exporters.export(form, datei)
     kontrolle = koerper(cq.importers.importStep(datei).val())
@@ -187,13 +157,9 @@ def main():
     spiel = args.nut - STAERKE
     ziel = Path(__file__).resolve().parents[1] / "build"
     ziel.mkdir(exist_ok=True)
-    probe = breitenprobe(spiel)
-    pruefen(probe, spiel, True)
-    export(probe, ziel / "Breitenprobe")
     teil = stuetze(spiel)
     pruefen(teil, spiel)
     export(teil, ziel / "Raclette-Leicht")
-    export(passprobe(teil), ziel / "Passprobe")
     print(f"Volumen der Stütze {teil.Volume()/1000:.2f} cm³")
 
 
