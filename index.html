@@ -20,9 +20,9 @@ h2{font-size:1.6rem;margin:36px 0 14px}
 p{margin:0 0 14px}
 .measures{display:flex;justify-content:space-around;gap:8px;background:#e6f3eb;text-align:center;padding:15px 4px;margin:6px 0 22px;font-size:clamp(.76rem,2.4vw,.94rem)}
 .measures strong{display:block;color:#076540;font-size:clamp(1.05rem,3.8vw,1.42rem)}
-#viewer{width:100%;height:clamp(240px,45vw,380px);background:#f1f7f3;border-radius:8px;touch-action:none;display:grid;place-items:center;overflow:hidden}
-#viewer canvas{display:block}
-#viewer p{padding:10px;text-align:center;margin:0}
+#viewer{width:100%;height:clamp(240px,45vw,380px);background:#f1f7f3;border-radius:8px;position:relative;overflow:hidden}
+#viewer canvas{display:block;touch-action:none}
+#viewer img{position:absolute;inset:0;height:100%;object-fit:contain;background:#fff}
 .dl{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #a2c3ad;border-radius:8px;padding:10px 14px;margin:8px 0;text-decoration:none}
 .dl:hover{background:#e6f3eb;border-color:#076540}
 .dl small{flex-shrink:0;font-weight:650;font-size:.78rem}
@@ -92,8 +92,10 @@ p{margin:0 0 14px}
 <a href="querschnitt.png?v=h2d-petg"><img src="querschnitt.png?v=h2d-petg" width="1620" height="615" alt="302,5 mm zwischen den Führungen, 18,1 mm hohe Nut, 33 mm Tiefe und 102 mm Auflagehöhe"></a>
 <p>Miss die Aufnahme hinter der Einführschräge. Bei einem mittig eingesetzten Brett mit 302 × 18 mm bleiben rechnerisch 0,25 mm je Seite und 0,1 mm in der Höhe. Die Auflage reicht 25 mm unter das Holz, die obere Leiste greift 20 mm über den Rand.</p>
 <h2>Stütze in 3D</h2>
-<div id="viewer" aria-label="Drehbare 3D-Ansicht der Stütze"><p>Die Maßzeichnung und die STL-Datei stehen auch ohne 3D-Ansicht zur Verfügung.</p></div>
-<p class="hint">Zum Drehen ziehen, zum Zoomen scrollen oder zwei Finger verwenden. Eine Stütze misst in Drucklage 310,5 × 125 × 33 mm.</p>
+<div id="viewer">
+  <img src="bilder/einzelstuetze.jpg" width="1210" height="735" alt="Innenseite der grünen Stütze mit der durchgehenden Nut für das Brett">
+</div>
+<p class="hint"><span id="controls" hidden>Zum Drehen ziehen, zum Zoomen scrollen oder zwei Finger verwenden. </span>Eine Stütze misst in Drucklage 310,5 × 125 × 33 mm.</p>
 <h2>Montage</h2>
 <p>Miss Breite und Stärke an beiden Brettenden. Schiebe die Stützen ohne Kraft bis zum Anschlag auf die kurzen Seiten. Die Nuten öffnen sich zur Brettmitte. Die Stützen sind nicht verriegelt.</p>
 <p>Prüfe mit dem kalten, voll bestückten Gerät, ob alle Füße auf dem Holz stehen und nichts rutscht, kippt oder sich durchbiegt.</p>
@@ -104,42 +106,52 @@ p{margin:0 0 14px}
 <footer><a href="https://github.com/3DJupp/raclette-stuetze">Projekt auf GitHub</a><span><a href="https://github.com/3DJupp/raclette-stuetze/blob/main/LICENSE">CC BY-NC-SA 4.0</a> · 3DJupp</span></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
-import {STLLoader} from 'three/addons/loaders/STLLoader.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const el=document.getElementById('viewer');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,1,3000);
-camera.position.set(200,165,440);
-scene.add(new THREE.HemisphereLight(0xffffff,0x334455,2.2));
-const sun=new THREE.DirectionalLight(0xffffff,1.4);
-sun.position.set(1,2,3);
-scene.add(sun);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enablePan=false;
-const draw=()=>renderer.render(scene,camera);
-controls.addEventListener('change',draw);
-let distance;
-const resize=()=>{
-  const width=el.clientWidth,height=el.clientHeight;
-  renderer.setSize(width,height);
-  camera.aspect=width/height;
-  const fit=Math.max(435,590/camera.aspect);
-  camera.position.setLength(distance ? camera.position.length()*fit/distance : fit);
-  distance=fit;
-  camera.updateProjectionMatrix();
-  controls.update();
-  draw();
-};
-new STLLoader().load(document.getElementById('modell').href,g=>{
+async function viewModel(){
+  const canvas=document.createElement('canvas');
+  const options={antialias:true,alpha:true};
+  const context=canvas.getContext('webgl2',options) || canvas.getContext('webgl',options);
+  if(!context) return;
+  const [THREE,{STLLoader},{OrbitControls}]=await Promise.all([
+    import('three'),
+    import('three/addons/loaders/STLLoader.js'),
+    import('three/addons/controls/OrbitControls.js')
+  ]);
+  const g=await new STLLoader().loadAsync(document.getElementById('modell').href);
+  const el=document.getElementById('viewer');
+  const renderer=new THREE.WebGLRenderer({canvas,context,...options});
+  canvas.setAttribute('aria-label','Drehbare 3D-Ansicht der Stütze');
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,1,3000);
+  camera.position.set(200,165,440);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x334455,2.2));
+  const sun=new THREE.DirectionalLight(0xffffff,1.4);
+  sun.position.set(1,2,3);
+  scene.add(sun);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enablePan=false;
+  const draw=()=>renderer.render(scene,camera);
+  controls.addEventListener('change',draw);
+  let distance;
+  const resize=()=>{
+    const width=el.clientWidth,height=el.clientHeight;
+    renderer.setSize(width,height);
+    camera.aspect=width/height;
+    const fit=Math.max(435,590/camera.aspect);
+    camera.position.setLength(distance ? camera.position.length()*fit/distance : fit);
+    distance=fit;
+    camera.updateProjectionMatrix();
+    controls.update();
+    draw();
+  };
   g.center();
   g.computeVertexNormals();
   scene.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x057748,roughness:.6})));
-  el.replaceChildren(renderer.domElement);
-  addEventListener('resize',resize);
   resize();
-});
+  el.replaceChildren(canvas);
+  document.getElementById('controls').hidden=false;
+  addEventListener('resize',resize);
+}
+viewModel().catch(()=>{ /* Die Modellabbildung bleibt ohne WebGL oder STL sichtbar. */ });
 </script>
 </body>
 </html>
